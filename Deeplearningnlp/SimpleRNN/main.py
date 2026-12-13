@@ -3,6 +3,7 @@ import numpy as np
 import tensorflow as tf
 import pandas as pd
 import pickle
+import os
 from tensorflow.keras.datasets import imdb
 from tensorflow.keras.preprocessing import sequence
 from tensorflow.keras.models import load_model
@@ -11,8 +12,11 @@ word_index = imdb.get_word_index()
 ##word_index
 
 reverse_word_index = {value: key for key, value in word_index.items()}
+current_dir = os.path.dirname(os.path.abspath(__file__))
+model_path = os.path.join(current_dir, 'simple_RNN_imdb.h5')
 
-model = load_model('simple_RNN_imdb.h5')
+model = load_model(model_path)
+## model = load_model('simple_RNN_imdb.h5')
 
 ## step 2 helper function
 def decode_review(encoded_reiew):
